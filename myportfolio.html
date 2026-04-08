@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Director</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="logo">CD.</div>
+    <ul>
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="reveal">Creative Director</h1>
+      <p class="reveal">Crafting visual narratives through graphic design and cinematic editing</p>
+      <a href="#work" class="btn reveal">View Work</a>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="section">
+    <div class="section-header reveal">
+      <h2>Selected Work</h2>
+      <p>Projects spanning brand identity, motion design, and film production</p>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+        <div class="card-content">
+          <div class="tag">Graphic Design</div>
+          <h3>Brand Identity System</h3>
+          <p>Complete visual identity for a modern tech startup</p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+        <div class="card-content">
+          <div class="tag">Video Editing</div>
+          <h3>Cinematic Commercial</h3>
+          <p>High-end color grading and motion graphics</p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+        <div class="card-content">
+          <div class="tag">Video Production</div>
+          <h3>Editorial Series</h3>
+          <p>Documentary-style storytelling with dynamic pacing</p>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+        <div class="card-content">
+          <div class="tag">Color Grading</div>
+          <h3>Post-Production Suite</h3>
+          <p>Premium color correction and visual effects</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="section-header reveal">
+      <h2>What I Do</h2>
+    </div>
+
+    <div class="services">
+      <div class="service reveal">
+        <h3>Brand Identity</h3>
+        <p>Designing cohesive visual systems for modern brands.</p>
+      </div>
+
+      <div class="service reveal">
+        <h3>Motion Design</h3>
+        <p>Creating dynamic animations and visual storytelling.</p>
+      </div>
+
+      <div class="service reveal">
+        <h3>Film Production</h3>
+        <p>Directing and producing cinematic video content.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS -->
+  <script>
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+          el.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+
+    // Active Nav Highlight
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(a => {
+        a.classList.remove("active");
+        if (a.getAttribute("href") === "#" + current) {
+          a.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
